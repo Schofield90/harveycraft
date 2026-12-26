@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#1D428A" />
+    <meta property="og:title" content="HarveyCraft" />
+    <meta
+      property="og:description"
+      content="Harvey's World of Blocks, Leeds United Football, LEGO, Superpowers &amp; Co-Op!"
+    />
+    <meta property="og:image" content="https://schofield90.github.io/harveycraft/icon-512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>HarveyCraft</title>
+    <script type="module" crossorigin src="./assets/index-6XbLOar8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DbkQjg3B.css">
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="voxel-canvas"></canvas>
+
+      <div id="crosshair" class="hidden" aria-hidden="true">+</div>
+
+      <!-- TITLE SCREEN -->
+      <div id="title-screen" class="title-overlay">
+        <div class="logo-card">
+          <div class="crown-badge">👑 #9 LEEDS + CO-OP SUPERPOWERS EDITION</div>
+          <h1 class="mc-logo" aria-label="HARVEYCRAFT">
+            <span class="logo-main">HARVEYCRAFT</span>
+          </h1>
+          <div class="logo-subtitle">FOOTBALL • LEGO • LAVA • SUPERPOWERS • VISIT ROSIE</div>
+          <div id="splash-text" class="splash-text">Made for Harvey!</div>
+        </div>
+
+        <div class="title-buttons">
+          <button id="btn-play-main" class="mc-btn mc-btn-green mc-btn-hero">
+            ▶ PLAY HARVEY'S WORLD
+          </button>
+          <div class="mode-quick-row">
+            <button id="btn-play-stadium" class="mc-btn mc-btn-leeds">
+              ⚽ ELLAND ROAD MATCH
+            </button>
+            <button id="btn-play-lava" class="mc-btn mc-btn-lava">
+              🔥 THE FLOOR IS LAVA!
+            </button>
+            <button id="btn-play-rosie" class="mc-btn mc-btn-portal">
+              🌀 VISIT ROSIE'S CASTLE!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- IN-GAME HUD -->
+      <div id="hud" class="hud-layer hidden">
+        <div class="top-bar">
+          <div class="top-left-group">
+            <div id="score-pill" class="score-pill" title="Harvey's Leeds Goals">
+              <span class="leeds-dot"></span>
+              <span>⚽ <strong id="goal-count">0</strong></span>
+            </div>
+            <button id="btn-coop-pill" class="coop-pill" title="Sibling Wi-Fi Co-Op">
+              👫 <span id="coop-label">Co-Op Ready</span>
+            </button>
+            <button id="btn-portal-switch" class="mc-chip mc-chip-portal">
+              🌀 Rosie's World
+            </button>
+            <div id="warp-bar" class="warp-group">
+              <button class="mc-chip" data-warp="home">🏠 Home</button>
+              <button class="mc-chip" data-warp="stadium">⚽ Pitch</button>
+              <button class="mc-chip" data-warp="lego">🧱 LEGO</button>
+              <button class="mc-chip" data-warp="obby">☁️ Obby</button>
+            </div>
+          </div>
+
+          <div class="top-right-group">
+            <button id="btn-lava-toggle" class="mc-btn mc-btn-lava top-action-btn">
+              🔥 LAVA!
+            </button>
+            <button id="btn-slimes-toggle" class="mc-btn mc-btn-green top-action-btn">
+              👾 SLIMES!
+            </button>
+            <button id="btn-lion" class="mc-btn mc-btn-lego top-action-btn" title="Ride King Leo Your Lion!">
+              🦁 LION
+            </button>
+            <button id="btn-forge" class="mc-btn mc-btn-leeds top-action-btn" title="Smelt Ores into Bars &amp; Craft!">
+              ⚒️ FORGE (<span id="bar-count">0</span>)
+            </button>
+            <button id="btn-gear" class="mc-btn mc-btn-leeds top-action-btn" title="Cars, Dinosaurs, Lion &amp; Armour">
+              🦖 GEAR
+            </button>
+            <button id="btn-lego-sets" class="mc-btn mc-btn-lego top-icon-btn" title="LEGO Sets">
+              🧱
+            </button>
+            <button id="btn-trophies" class="mc-btn top-icon-btn" title="Harvey's Trophies">
+              🏆 <span id="trophy-count">0</span>
+            </button>
+            <button id="btn-camera" class="mc-btn top-icon-btn" title="Switch Camera View">
+              🎥
+            </button>
+            <button id="btn-fullscreen" class="mc-btn top-icon-btn" title="Fullscreen">
+              ⛶
+            </button>
+            <button id="btn-settings" class="mc-btn top-icon-btn" title="Menu &amp; Worlds">
+              ⚙️
+            </button>
+          </div>
+        </div>
+
+        <div id="banner-toast" class="banner-toast hidden"></div>
+
+        <div id="lava-hud" class="lava-hud hidden">
+          <span id="lava-hud-text">🔥 CLIMB HIGH HARVEY!</span>
+          <button id="btn-lava-stop" class="mc-chip mc-chip-stop">✕ Stop</button>
+        </div>
+
+        <div id="slime-hud" class="slime-hud hidden">
+          <span id="slime-hud-text">👾 BLAST THE SLIMES: 8 LEFT!</span>
+          <button id="btn-slime-stop" class="mc-chip mc-chip-stop">✕ Stop</button>
+        </div>
+
+        <div id="lego-guide-bar" class="lego-guide-bar hidden">
+          <span id="lego-guide-label">🧱 LEGO Build: Step 1/12</span>
+          <button id="btn-lego-snap" class="mc-btn mc-btn-green lego-snap-btn">
+            ✨ SNAP BRICK!
+          </button>
+          <button id="btn-lego-cancel" class="mc-chip">✕</button>
+        </div>
+
+        <div id="pickaxe-quest-bar" class="pickaxe-quest-bar hidden">
+          <span id="pickaxe-quest-label">💎 PICKAXE QUEST 1/4: Talk to Miner Mack!</span>
+          <button id="btn-pickaxe-guide" class="mc-btn mc-btn-leeds lego-snap-btn">
+            🧭 GO!
+          </button>
+        </div>
+
+        <!-- FLOATING PROXIMITY NPC TALK / QUEST BUTTON -->
+        <button id="btn-talk-npc" class="npc-talk-btn hidden">
+          💬 TALK TO COACH BILLY! ❓
+        </button>
+
+        <!-- 4-SLOT SUPERPOWER & WEAPON BELT ABOVE HOTBAR -->
+        <div id="power-belt" class="power-belt"></div>
+
+        <div id="block-toast" class="block-toast">Grass Block</div>
+
+        <!-- LEFT THUMB D-PAD -->
+        <div id="left-dpad" class="dpad-zone">
+          <button class="dpad-btn dpad-up" data-dir="up" aria-label="Forward">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="left" aria-label="Left">◀</button>
+          <div class="dpad-center">⚡</div>
+          <button class="dpad-btn dpad-right" data-dir="right" aria-label="Right">▶</button>
+          <button class="dpad-btn dpad-down" data-dir="down" aria-label="Backward">▼</button>
+        </div>
+
+        <!-- RIGHT THUMB LOOK DRAG -->
+        <div id="look-zone" class="look-zone"></div>
+
+        <!-- RIGHT THUMB ACTION BUTTONS -->
+        <div class="action-pad">
+          <div class="action-row">
+            <button id="btn-power-fire" class="action-btn action-power">
+              <span id="power-fire-icon" class="act-icon">🔫</span>
+              <span id="power-fire-lbl" class="act-lbl">BLAST!</span>
+            </button>
+            <button id="btn-break" class="action-btn action-break">
+              <span id="break-btn-icon" class="act-icon">⛏️</span>
+              <span id="break-btn-lbl" class="act-lbl">SMASH</span>
+            </button>
+            <button id="btn-build" class="action-btn action-build">
+              <span class="act-icon">➕</span>
+              <span class="act-lbl">BUILD</span>
+            </button>
+          </div>
+          <div class="action-row">
+            <button id="btn-kick" class="action-btn action-kick">
+              <span class="act-icon">⚽</span>
+              <span class="act-lbl">KICK!</span>
+            </button>
+            <button id="btn-fly" class="action-btn action-fly">
+              <span class="act-icon">🪽</span>
+              <span class="act-lbl">FLY</span>
+            </button>
+            <button id="btn-down" class="action-btn action-down hidden">
+              <span class="act-icon">▼</span>
+              <span class="act-lbl">DOWN</span>
+            </button>
+            <button id="btn-jump" class="action-btn action-jump">
+              <span class="act-icon">▲</span>
+              <span class="act-lbl">JUMP</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 9-SLOT HOTBAR -->
+        <div class="hotbar-wrap">
+          <div id="hotbar-slots" class="hotbar-slots"></div>
+          <button id="btn-inventory" class="hotbar-more" aria-label="Open All Blocks">
+            ⋯
+          </button>
+        </div>
+      </div>
+
+      <!-- BLOCK BACKPACK MODAL -->
+      <div id="modal-inventory" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>🎒 HARVEY'S BLOCK BACKPACK</h2>
+            <button class="mc-close" data-close="modal-inventory">✕</button>
+          </div>
+          <div class="cat-tabs">
+            <button class="mc-tab active" data-cat="lego">🧱 LEGO</button>
+            <button class="mc-tab" data-cat="football">⚽ Leeds</button>
+            <button class="mc-tab" data-cat="nature">🌿 World</button>
+            <button class="mc-tab" data-cat="action">🔥 Action</button>
+            <button class="mc-tab" data-cat="castle">🏰 Rosie Castle</button>
+            <button class="mc-tab" data-cat="frozen">❄️ Frozen Ice</button>
+          </div>
+          <div id="inventory-grid" class="inventory-grid"></div>
+        </div>
+      </div>
+
+      <!-- GUIDED LEGO SETS MODAL -->
+      <div id="modal-lego" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>🧱 HARVEY'S LEGO INSTRUCTION SETS</h2>
+            <button class="mc-close" data-close="modal-lego">✕</button>
+          </div>
+          <div id="lego-sets-grid" class="cards-grid"></div>
+        </div>
+      </div>
+
+      <!-- TROPHIES MODAL -->
+      <div id="modal-trophies" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>🏆 HARVEY'S TROPHY STICKER BOOK</h2>
+            <button class="mc-close" data-close="modal-trophies">✕</button>
+          </div>
+          <div id="trophies-grid" class="trophies-grid"></div>
+        </div>
+      </div>
+
+      <!-- EDUCATIONAL NPC QUEST MODAL -->
+      <div id="modal-quest" class="mc-modal hidden">
+        <div class="mc-panel quest-panel">
+          <div class="mc-panel-header">
+            <h2 id="quest-npc-title">⚽ COACH BILLY'S QUEST</h2>
+            <button class="mc-close" data-close="modal-quest">✕</button>
+          </div>
+          <div id="quest-reward-badge" class="quest-reward-badge">
+            🎁 UNLOCKS: 🏎️ Leeds #9 Turbo Race Car!
+          </div>
+          <div id="quest-prompt" class="quest-prompt">
+            Leeds scored 4 goals, then Harvey scored 3 more! How many goals altogether?
+          </div>
+          <button id="btn-quest-speak" class="mc-btn mc-btn-leeds quest-speak-btn">
+            🔊 HEAR QUESTION AGAIN
+          </button>
+          <div id="quest-choices" class="quest-choices"></div>
+          <div id="quest-feedback" class="quest-feedback"></div>
+        </div>
+      </div>
+
+      <!-- HARVEY'S GARAGE, DINOSAURS & ARMOURY MODAL -->
+      <div id="modal-gear" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>🦖 HARVEY'S CARS, DINOSAURS &amp; ARMOUR (⭐ <span id="star-count">0</span>)</h2>
+            <button class="mc-close" data-close="modal-gear">✕</button>
+          </div>
+          <div id="gear-grid" class="cards-grid"></div>
+        </div>
+      </div>
+
+      <!-- SMELTING FURNACE & BAR CRAFTING FORGE MODAL -->
+      <div id="modal-forge" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>⚒️ SMELTING FURNACE &amp; BAR CRAFTING FORGE</h2>
+            <button class="mc-close" data-close="modal-forge">✕</button>
+          </div>
+          <div id="forge-body"></div>
+        </div>
+      </div>
+
+      <!-- FAMILY CO-OP (HARVEY + ROSIE + DADDY) MODAL -->
+      <div id="modal-coop" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>👫 FAMILY CO-OP: HARVEY, ROSIE &amp; DADDY</h2>
+            <button class="mc-close" data-close="modal-coop">✕</button>
+          </div>
+          <div id="coop-modal-body"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS MODAL -->
+      <div id="modal-settings" class="mc-modal hidden">
+        <div class="mc-panel">
+          <div class="mc-panel-header">
+            <h2>⚙️ GAME MENU &amp; WORLDS</h2>
+            <button class="mc-close" data-close="modal-settings">✕</button>
+          </div>
+          <div class="settings-body">
+            <div class="settings-toggles">
+              <button id="tog-sound" class="mc-btn">🔊 Sound: ON</button>
+              <button id="tog-music" class="mc-btn">🎵 Music: ON</button>
+              <button id="tog-voice" class="mc-btn">🗣️ Voice: ON</button>
+              <button id="tog-keeper" class="mc-btn">🧤 Goalie: ON</button>
+              <button id="tog-sunset" class="mc-btn">🌅 Floodlights: DAY</button>
+              <button id="tog-goldball" class="mc-btn">⚽ Golden Ball: OFF</button>
+            </div>
+            <hr class="mc-divider" />
+            <div class="world-slots-row">
+              <button class="mc-btn mc-btn-green" data-slot="harvey">🌍 Harvey's World</button>
+              <button class="mc-btn mc-btn-portal" data-slot="rosie">👑 Rosie's Kingdom</button>
+              <button class="mc-btn mc-btn-lego" data-slot="lego">🧱 Super LEGO Flat</button>
+            </div>
+            <div class="settings-footer">
+              <button id="btn-home-title" class="mc-btn">🏠 Title Screen</button>
+              <button id="btn-reset-world" class="mc-btn mc-btn-danger">
+                🔄 Hold 2s to Reset World
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
