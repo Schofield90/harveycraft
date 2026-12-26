@@ -1,6 +1,6 @@
 const prefix='harveycraft-family-';
-const cacheId=prefix+'da029005275347';
-const files=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./favicon.ico","./assets/game-da029005275347.js","./assets/game-da029005275347.css"];
+const cacheId=prefix+'7473b2522e6a9b';
+const files=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./favicon.ico","./assets/game-7473b2522e6a9b.js","./assets/game-7473b2522e6a9b.css"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(cacheId);
   await c.addAll(files.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})));
